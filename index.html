@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech OG | Go Beyond Technology - Futuristic Tech Gadgets & Blogs</title>
+    <meta name="description" content="Discover cutting-edge tech gadgets and read the latest tech blogs. Everything in one place.">
+    <meta name="keywords" content="tech gadgets, gaming gear, smart devices, electronics, tech blogs">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            /* Adventure Tech Color Theme */
+            --color-bg: #0a0e17;
+            --color-bg-secondary: #121827;
+            --color-surface: #1a1f2e;
+            --color-surface-light: #222738;
+            
+            /* Blue Gradient Adventure Theme */
+            --color-primary: #0066ff;
+            --color-primary-dark: #0052d4;
+            --color-secondary: #00d4ff;
+            --color-accent: #00ffcc;
+            --color-success: #00ff88;
+            --color-warning: #ffaa00;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            --gradient-dark: linear-gradient(135deg, var(--color-bg), var(--color-bg-secondary));
+            --gradient-card: linear-gradient(145deg, var(--color-surface), var(--color-surface-light));
+            --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+            
+            /* Text Colors */
+            --color-text: #e2e8f0;
+            --color-text-secondary: #94a3b8;
+            --color-text-light: #f8fafc;
+            --color-text-muted: #64748b;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2.5rem;
+            --spacing-xl: 4rem;
+            --spacing-xxl: 6rem;
+            
+            /* Borders & Shadows */
+            --border-radius: 20px;
+            --border-radius-sm: 12px;
+            --border-radius-pill: 50px;
+            --box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            --box-shadow-card: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --box-shadow-glow: 0 0 40px rgba(0, 102, 255, 0.4);
+            --box-shadow-hover: 0 20px 50px rgba(0, 102, 255, 0.3);
+            
+            /* Transitions */
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem 0.875rem;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--color-primary);
+            border-radius: var(--border-radius-pill);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn-view {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-sm);
+            color: var(--color-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+        
+        .btn-view:hover {
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--color-primary);
+            border-color: rgba(0, 102, 255, 0.3);
+        }
+        
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.75rem;
+            color: var(--color-text-light);
+        }
+        
+        .logo-og {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.75rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            transition: color var(--transition-fast);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            color: var(--color-text-light);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 102, 255, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--color-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: var(--spacing-md);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* ===== PRODUCTS SECTION ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .product-card {
+            background: var(--gradient-card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all var(--transition-normal);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 102, 255, 0.3);
+            box-shadow: var(--box-shadow-glow);
+        }
+        
+        .product-image {
+            height: 350px;
+            overflow: hidden;
+            background: var(--color-surface-dark);
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: var(--spacing-md);
+        }
+        
+        .product-category {
+            display: inline-block;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--color-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.3;
+            color: var(--color-text-light);
+        }
+        
+        .product-description {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .product-price {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .product-action {
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* ===== BLOGS SECTION ===== */
+        .blogs-section {
+            background: var(--gradient-dark);
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blogs-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 102, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.08) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .blogs-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Blog Filters */
+        .blog-filters {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-pill);
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+        
+        .filter-btn:hover {
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--color-primary);
+            border-color: rgba(0, 102, 255, 0.3);
+        }
+        
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+        
+        /* Featured Blog */
+        .featured-blog {
+            background: var(--gradient-card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: var(--spacing-xl);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: var(--box-shadow-card);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .featured-blog-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+        
+        .featured-blog-image {
+            height: 100%;
+            min-height: 400px;
+        }
+        
+        .featured-blog-image img {
+            width: 150%;
+            height: 100%;
+           
+        }
+        
+        .featured-blog-details {
+            padding: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-accent);
+            color: var(--color-bg);
+            padding: 0.375rem 1rem;
+            border-radius: var(--border-radius-pill);
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            border: none;
+        }
+        
+        .featured-blog-title {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.2;
+            color: var(--color-text-light);
+        }
+        
+        .featured-blog-excerpt {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+        
+        /* Blogs Grid */
+        .blogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .blog-card {
+            background: var(--gradient-card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: var(--box-shadow-card);
+            transition: all var(--transition-normal);
+            animation: slideUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .blog-card:nth-child(2) { animation-delay: 0.1s; }
+        .blog-card:nth-child(3) { animation-delay: 0.2s; }
+        .blog-card:nth-child(4) { animation-delay: 0.3s; }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 102, 255, 0.3);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .blog-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: var(--spacing-lg);
+        }
+        
+        .blog-category {
+            display: inline-block;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .blog-title {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.3;
+            color: var(--color-text-light);
+        }
+        
+        .blog-excerpt {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.6;
+        }
+        
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--color-text-secondary);
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-md);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--color-surface-dark);
+            padding: var(--spacing-xl) 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .featured-blog-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-blog-image {
+                min-height: 300px;
+            }
+            
+            .featured-blog-title {
+                font-size: 1.75rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--color-surface);
+                flex-direction: column;
+                padding: var(--spacing-md);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                text-align: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .blogs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-blog-details {
+                padding: var(--spacing-lg);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .featured-blog-title {
+                font-size: 1.5rem;
+            }
+            
+            .blog-filters {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 0.375rem 0.875rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="#">
+                        <span class="logo-text">TECH</span>
+                        <span class="logo-og">OG</span>
+                    </a>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#blogs" class="nav-link">Blogs</a></li>
+                </ul>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-rocket"></i> Future Tech Store
+                </div>
+                <h1 class="hero-title">Discover <span class="gradient-text">Cutting-Edge Technology</span></h1>
+                <p class="hero-subtitle">Explore our curated collection of innovative tech products and read our latest tech blogs. All in one place.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn-view">
+                        <span>View Products</span>
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="#blogs" class="btn-view" style="margin-left: 1rem;">
+                        <span>Read Blogs</span>
+                        <i class="fas fa-newspaper"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured <span class="gradient-text">Tech Products</span></h2>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading tech products...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blogs Section -->
+    <section class="blogs-section" id="blogs">
+        <div class="container blogs-container">
+            <h2 class="section-title">Latest <span class="gradient-text">Tech Insights</span></h2>
+            <p class="section-subtitle">Expert analysis, product reviews, and tech industry trends</p>
+            
+            <!-- Featured Blog -->
+            <div id="featuredBlog">
+                <!-- Featured blog will be loaded here -->
+            </div>
+            
+            <!-- Blog Filters -->
+            <div class="blog-filters" id="blogFilters">
+                <button class="filter-btn active" data-filter="all">All Articles</button>
+                <button class="filter-btn" data-filter="gaming">Gaming</button>
+                <button class="filter-btn" data-filter="security">Security</button>
+                <button class="filter-btn" data-filter="wearables">Wearables</button>
+                <button class="filter-btn" data-filter="audio">Audio</button>
+                <button class="filter-btn" data-filter="trends">Trends</button>
+            </div>
+            
+            <!-- Blogs Grid -->
+            <div class="blogs-grid" id="blogsGrid">
+                <!-- Blogs will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span class="logo-text">TECH</span>
+                        <span class="logo-og">OG</span>
+                    </div>
+                    <p style="color: var(--color-text-secondary); margin-top: 0.5rem;">Go Beyond Technology</p>
+                </div>
+                
+                <p class="copyright">
+                    &copy; <span id="currentYear"></span> Tech OG. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== PRODUCT DATA =====
+        const techProducts = [
+            {
+                id: 1,
+                title: "Book Lovers Gifts BookLamp - 5 Color Lights",
+                description: "Book Lovers Gifts BookLamp - 5 Color Lights, 1200mAh Battery, Foldable Paper Lamp as Book Decor & Accessories, Hot Foil Cover Design, Unique Gifts for Women or Friends & Christmas",
+                category: "lighting",
+                price: "",
+                image: "image/booklight.jpg",
+                productUrl: "https://amzn.to/48TBhHz",
+                rating: 4.9
+            },
+            {
+                id: 2,
+                title: "Mini Bag Sealer",
+                description: "Mini Bag Sealer, 2025 Upgraded 2 in 1 Bag Sealer Heat Seal with Cutter and with Lanyard, Rechargeable Portable Resealer Machine for Snack Plastic Bags Food Storage Travel (1, Black-A)",
+                category: "tool",
+                price: "",
+                image: "image/sealtool.jpg",
+                productUrl: "https://amzn.to/4j04zaG",
+                rating: 4.7
+            },
+            {
+                id: 3,
+                title: "Essential Oil Diffuser, Fireplace Humidifier",
+                description: "Essential Oil Diffuser, Fireplace Humidifier Aromatherapy with 7 Colors, 280ml Fire Flame Functional Aroma Ultrasonic Humidifier with Time Sets and Remote Control Gift for Bedroom Home Yoga Office",
+                category: "smart-home",
+                price: "",
+                image: "image/fire.jpg",
+                productUrl: "https://amzn.to/49jt6Eo",
+                rating: 4.6
+            },
+            {
+                id: 4,
+                title: "Under Desk Leg Warmer for Office",
+                description: "2026 New Under Desk Leg Warmer for Office,Portable Foldable Electric Heating Foot Warmer,360° Fully Enclosed Heating,5-Speed Adjustment Offices Portable Heater Under (Grey)",
+                category: "wearables",
+                price: "",
+                image: "image/heat.jpg",
+                productUrl: "https://amzn.to/49jt6Eo",
+                rating: 4.5
+            },
+            {
+                id: 5,
+                title: "Camping String Lights, 4 in 1 Portable Camping Light Rechargeable",
+                description: "Camping String Lights, 4 in 1 Portable Camping Light Rechargeable, 8 Lighting Modes, USB Charging, Quick Storage, 32.8FT Waterproof Tent Lights String for Camping, Hiking, Yard, Christmas",
+                category: "travel",
+                price: "",
+                image: "image/light.jpg",
+                productUrl: "https://amzn.to/4qb5k2V",
+                rating: 4.4
+            },
+            {
+                id: 6,
+                title: "Cord Organizer [1s Lock] Spring Cable Holder Clips",
+                description: "Cord Organizer [1s Lock] Spring Cable Holder Clips - Lamicall 6Pack Desk Cable Management Clips, Phone Charger Cord [Smooth Adjustable], Adhesive Wire Organizer Keeper for Nightstand Wall Car Office",
+                category: "tools",
+                price: "",
+                image: "image/cable.jpg",
+                productUrl: "https://amzn.to/4j6U6dN",
+                rating: 4.8
+            },
+            
+        ];
+
+        // ===== BLOG DATA =====
+        const techBlogs = [
+            {
+                id: 1,
+                title: "The Future of AI:",
+                excerpt: 'Artificial Intelligence is shaping the future faster than any other technology. What once seemed like science fiction is now part of everyday life.AI will become smarter, more personal, and more helpful. It will assist doctors in healthcare, support students in education, and help businesses make better decisions.In the future, AI will focus on working with humans, not replacing them. Creativity, problem-solving, and human judgment will remain essential.At the same time, responsible and ethical AI will be critical. Protecting privacy, reducing bias, and ensuring fairness will guide AI development.The future of AI is not just about machines—it’s about empowering people.',
+                category: "gaming",
+                image: "image/ai.png",
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Latest Trends in Technology",
+                excerpt: "Technology trends connect gaming, security, wearables, and audio. Devices are becoming smarter and more connected. Users want simple, secure, and fast products. These trends guide how new tech products are designed and improved.",
+                category: "trends",
+                image: "image/trends.jpg",
+                featured: false
+            },
+            {
+                id: 3,
+                title: "Gaming Technology for Modern Users",
+                excerpt: "Gaming technology is improving every year. New devices offer faster performance and better graphics. Audio plays a big role by giving clear and realistic sound. Security is also important to protect gaming accounts and data. These trends make gaming more fun and safe for everyone.",
+                category: "gaming",
+                image: "image/game.jpg",
+                featured: false
+            },
+            {
+                id: 4,
+                title: "Why Security Is Important in Tech Products",
+                excerpt: "Security is a key part of modern technology. From gaming platforms to wearables, user data must stay protected. Strong security helps prevent hacking and data loss. Many tech trends now focus on safer systems. Secure products build trust and confidence for users.",
+                category: "security",
+                image: "image/security.jpg",
+                featured: false
+            },
+            {
+                id: 5,
+                title: "Wearables Making Life Easier",
+                excerpt: "Wearable devices are becoming more popular. They help track health, fitness, and daily activities. Many wearables support audio features like calls and music. Security keeps personal information safe on these devices. This trend shows how wearables fit into everyday life.",
+                category: "Wearables",
+                image: "image/wearable.jpg",
+                featured: false
+            },
+           
+            {
+                id: 9,
+                title: "Audio Technology Enhancing Experiences",
+                excerpt: "Audio technology improves how we enjoy music, games, and calls. Clear sound makes gaming more immersive and communication better. Modern audio devices are also designed with security features. Trends focus on comfort, wireless use, and high sound quality.",
+                category: "audio",
+                image: "image/audio.jpg",
+                featured: false
+            },
+        ];
+
+        // ===== JAVASCRIPT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (mobileMenuBtn && navLinks) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+            }
+            
+            // Initialize products
+            displayProducts(techProducts);
+            
+            // Initialize blogs
+            displayFeaturedBlog();
+            displayBlogs(techBlogs.filter(blog => !blog.featured));
+            setupBlogFilters();
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Smooth scroll to section
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // ===== DISPLAY FUNCTIONS =====
+        function displayProducts(products) {
+            const productsGrid = document.getElementById('productsGrid');
+            if (!productsGrid) return;
+            
+            // Clear loading state
+            productsGrid.innerHTML = '';
+            
+            if (products.length === 0) {
+                productsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--color-text-secondary); margin-bottom: 1rem;"></i>
+                        <h3>No products found</h3>
+                        <p>Check back soon for new arrivals</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create product cards
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.category = product.category;
+            
+            // Generate star rating
+            const stars = generateStarRating(product.rating);
+            
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.title}" loading="lazy">
+                </div>
+                <div class="product-content">
+                    <div class="product-category">${formatCategory(product.category)}</div>
+                    <h3 class="product-title">${product.title}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-price">${product.price}</div>
+                    <div class="product-action">
+                        <a href="${product.productUrl}" 
+                           class="btn-view" 
+                           target="_blank"
+                           data-product-id="${product.id}">
+                            <span>View Product</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function displayFeaturedBlog() {
+            const featuredBlog = document.getElementById('featuredBlog');
+            if (!featuredBlog) return;
+            
+            const featured = techBlogs.find(blog => blog.featured);
+            if (!featured) return;
+            
+            featuredBlog.innerHTML = `
+                <div class="featured-blog">
+                    <div class="featured-blog-content">
+                        <div class="featured-blog-image">
+                            <img src="${featured.image}" alt="${featured.title}" loading="lazy">
+                        </div>
+                        <div class="featured-blog-details">
+                            <span class="featured-badge">
+                                <i class="fas fa-star"></i> Featured Article
+                            </span>
+                            <h3 class="featured-blog-title">${featured.title}</h3>
+                            <p class="featured-blog-excerpt">${featured.excerpt}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayBlogs(blogs) {
+            const blogsGrid = document.getElementById('blogsGrid');
+            if (!blogsGrid) return;
+            
+            // Clear loading state
+            blogsGrid.innerHTML = '';
+            
+            if (blogs.length === 0) {
+                blogsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-newspaper" style="font-size: 3rem; color: var(--color-text-secondary); margin-bottom: 1rem;"></i>
+                        <h3>No blogs yet</h3>
+                        <p>New tech blogs coming soon</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create blog cards
+            blogs.forEach(blog => {
+                const blogCard = createBlogCard(blog);
+                blogsGrid.appendChild(blogCard);
+            });
+        }
+
+        function createBlogCard(blog) {
+            const card = document.createElement('div');
+            card.className = 'blog-card';
+            card.dataset.blogId = blog.id;
+            card.dataset.category = blog.category;
+            
+            card.innerHTML = `
+                <div class="blog-image">
+                    <img src="${blog.image}" alt="${blog.title}" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category tag">
+                        <i class="fas fa-${getCategoryIcon(blog.category)}"></i>
+                        ${formatCategory(blog.category)}
+                    </div>
+                    <h3 class="blog-title">${blog.title}</h3>
+                    <p class="blog-excerpt">${blog.excerpt}</p>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // ===== BLOG FILTERS =====
+        function setupBlogFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const blogsGrid = document.getElementById('blogsGrid');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Get filter
+                    const filter = btn.dataset.filter;
+                    
+                    // Filter blogs (exclude featured blog from filtering)
+                    let filteredBlogs = techBlogs.filter(blog => !blog.featured);
+                    if (filter !== 'all') {
+                        filteredBlogs = filteredBlogs.filter(blog => blog.category === filter);
+                    }
+                    
+                    // Display filtered blogs
+                    displayBlogs(filteredBlogs);
+                });
+            });
+        }
+
+        // ===== HELPER FUNCTIONS =====
+        function generateStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            
+            let starsHTML = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '<i class="fas fa-star"></i>';
+            }
+            
+            if (halfStar) {
+                starsHTML += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            for (let i = 0; i < emptyStars; i++) {
+                starsHTML += '<i class="far fa-star"></i>';
+            }
+            
+            return starsHTML;
+        }
+
+        function formatCategory(category) {
+            return category.split('-').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                gaming: 'gamepad',
+                security: 'shield-alt',
+                wearables: 'watch',
+                audio: 'headphones',
+                'smart-home': 'home',
+                accessories: 'plug',
+                trends: 'chart-line',
+                default: 'newspaper'
+            };
+            
+            return icons[category] || icons.default;
+        }
+
+        // ===== PRODUCT CLICK TRACKING =====
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-view')) {
+                const btn = e.target.closest('.btn-view');
+                const productId = btn.dataset.productId;
+                
+                if (productId) {
+                    // Store click in localStorage for basic analytics
+                    const clicks = JSON.parse(localStorage.getItem('productClicks') || '{}');
+                    clicks[productId] = (clicks[productId] || 0) + 1;
+                    localStorage.setItem('productClicks', JSON.stringify(clicks));
+                    
+                    // Show notification
+                    showNotification('Opening product details...');
+                }
+            }
+        });
+
+        // ===== NOTIFICATION FUNCTION =====
+        function showNotification(message) {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--gradient-primary);
+                color: white;
+                padding: 0.75rem 1.5rem;
+                border-radius: var(--border-radius-sm);
+                font-weight: 500;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                box-shadow: var(--box-shadow);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+            
+            // Add animation styles if not already present
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
